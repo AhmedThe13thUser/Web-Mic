@@ -1,0 +1,4 @@
+flask
+pyopenssl
+qrcode
+flask-sock

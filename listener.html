@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+        <script>
+    function sendError(err) {
+        // Combine message and stack so Firefox includes both
+        const details = err instanceof Error 
+            ? `${err.name}: ${err.message}\n${err.stack || ''}` 
+            : String(err);
+
+        fetch('/error', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ error: details })
+        }).catch(() => {}); // Silently ignore if /error fails so it doesn't loop
+    }
+
+    // Catch standard synchronous JS errors
+    window.addEventListener('error', (event) => {
+        sendError(event.error || event.message);
+    });
+
+    // Catch async/Promise errors (like the SyntaxError you saw)
+    window.addEventListener('unhandledrejection', (event) => {
+        sendError(event.reason);
+    });
+
+    </script>
+
+</head>
+<body>
+    <H1 id="status">Not listenting to anything.</H1>
+    <button id="listen-btn">Start Listening</button>
+    <script src="src/listener.js" defer></script>
+</body>
+</html>
