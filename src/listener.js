@@ -4,7 +4,7 @@ const listen_btn = document.getElementById("listen-btn");
 let audioCtx = null;
 
 let chunkCount = 0;
-let safeDelay = 0.015;
+let safeDelay = 0.04;
 let nextStartTime = 0;
 
 function playChunk(float32Data) {

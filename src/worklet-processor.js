@@ -1,7 +1,7 @@
 class MicStreamProcessor extends AudioWorkletProcessor {
   constructor() {
     super();
-    this.bufferSize = 128; // ~21ms at 48kHz at 1024
+    this.bufferSize = 1024; // ~21ms at 48kHz at 1024
     this.buffer = new Int16Array(this.bufferSize);
     this.offset = 0;
   }
